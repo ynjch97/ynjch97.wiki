@@ -24,8 +24,8 @@ var app = new Vue(...)
   <todo-item></todo-item>
 </ol>
 ```
-![](https://github.com/ynjch97/YNJCH_WIKI/blob/master/resultImg/Vue_0819.gif?raw=true)
-![](https://github.com/ynjch97/YNJCH_WIKI/blob/master/resultImg/Vue_0820.gif?raw=true)
+![](https://github.com/ynjch97/ynjch97/blob/main/resultImg/Vue_0819.gif?raw=true)
+![](https://github.com/ynjch97/ynjch97/blob/main/resultImg/Vue_0820.gif?raw=true)
 
 **▷ 이벤트 핸들링 - 이벤트 청취**
 - v-on 디렉티브를 사용하여 DOM 이벤트를 듣고 트리거 될 때 JavaScript를 실행할 수 있음
@@ -75,5 +75,5 @@ var example2 = new Vue({
 // 또한 JavaScript를 이용해서 메소드를 호출할 수 있습니다.
 example2.greet() // => 'Hello Vue.js!'
 ```
-![](https://github.com/ynjch97/YNJCH_WIKI/blob/master/resultImg/Vue_0821-1.gif?raw=true)
-![](https://github.com/ynjch97/YNJCH_WIKI/blob/master/resultImg/Vue_0821-2.gif?raw=true)
+![](https://github.com/ynjch97/ynjch97/blob/main/resultImg/Vue_0821-1.gif?raw=true)
+![](https://github.com/ynjch97/ynjch97/blob/main/resultImg/Vue_0821-2.gif?raw=true)
