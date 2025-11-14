@@ -1,7 +1,7 @@
 # 💙 Dart
 - User Interface 생성의 필요에 맞게 특별히 설계되고 최적화된 익숙한 구문
 - 객체 지향 언어
-![1](https://github.com/ynjch97/ynjch97/assets/69029517/6a65518a-4dec-4671-a21c-aad7a3f6eec0)
+![1](https://raw.githubusercontent.com/ynjch97/ynjch97/refs/heads/main/photos/1.png)
 - Dart : https://dart.dev/
 - Dart 강의 (Nomad Coder) : https://nomadcoders.co/dart-for-beginners
 
