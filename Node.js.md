@@ -70,4 +70,4 @@ nvm use 20.10.0
 ```
 
 ### 3-1. Intelli J 에서 사용하기
-- Intelli J 에서 Node.js 사용하기 : [https://github.com/ynjch97/YNJCH_WIKI/wiki/Intelli-J](https://github.com/ynjch97/YNJCH_WIKI/wiki/Intelli-J)
+- Intelli J 에서 Node.js 사용하기 : [https://github.com/ynjch97/ynjch97/wiki/Intelli-J](https://github.com/ynjch97/ynjch97/wiki/Intelli-J)

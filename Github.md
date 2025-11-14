@@ -6,7 +6,7 @@
 # 2. 연결
 - `git bash` 로 최초 연결
 - `.git` 폴더 생성 및 remote 저장소 연결
-  - 저장소의 Wiki 탭과 연결하고 싶은 경우 : `https://github.com/ynjch97/YNJCH_WIKI.wiki.git`
+  - 저장소의 Wiki 탭과 연결하고 싶은 경우 : `https://github.com/ynjch97/ynjch97.wiki.git`
 ``` bash
 # global 설정
 git config --global user.name "[이름]"
