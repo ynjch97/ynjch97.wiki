@@ -24,7 +24,7 @@
   - 독자적 엔진을 가지며, 이것으로 렌더링함 > 네이티브 앱들의 컴포넌트, 위젯들을 가질 수 없음
 - 유저가 Mac OS, Windows, iOS, Android 어플리케이션 실행 시, 엔진을 가동시키는 'runner' 프로젝트 실행
 - Embedder : 호스트 플랫폼 상에서 엔진을 가동시키는 역할 (특정 플랫폼에 특화)
-![2](https://github.com/ynjch97/ynjch97/blob/master/photos/2.png?raw=true)
+![2](https://github.com/ynjch97/ynjch97/blob/main/photos/2.png?raw=true)
 
 ## 1-3. Flutter VS React Native
 - Flutter
@@ -54,7 +54,7 @@
 - **Chocolatey** : 콘솔을 이용한 Windows 패키지 설치 매니저 (.zip 다운로드 및 path 설정 필요 X)
 - https://chocolatey.org/install#individual
 - PowerShell 설치 및 관리자 권한 실행 (administrative shell)
-![3](https://github.com/ynjch97/ynjch97/blob/master/photos/3.png?raw=true)
+![3](https://github.com/ynjch97/ynjch97/blob/main/photos/3.png?raw=true)
 ``` bash
 # Get-ExecutionPolicy -> Restricted 반환 시 그 아래 명령어들 입력
 PS C:\Users\YNJCH> Get-ExecutionPolicy
@@ -247,7 +247,7 @@ PS C:\Users\YNJCH\Flutter\toonflix> flutter run
 
 ### 4-2-1. 정상 작동 확인
 - `Widget Inspector` 확인 가능
-![4](https://github.com/ynjch97/ynjch97/blob/master/photos/4.png?raw=true)
+![4](https://github.com/ynjch97/ynjch97/blob/main/photos/4.png?raw=true)
 - `main.dart` > 색상 변경하여 반영되는 것 확인
 ``` dart
     backgroundColor: Theme.of(context).colorScheme.inversePrimary,
@@ -265,8 +265,8 @@ PS C:\Users\YNJCH\Flutter\toonflix> flutter run
   - 웹툰 정보 조회 API : https://webtoon-crawler.nomadcoders.workers.dev/
   - API 개발 방법 : https://developers.cloudflare.com/workers/runtime-apis/html-rewriter/ (Cloudflare Workers application)
     <div style="width=100%; display: flex; justify-content: center;">
-        <img src="https://github.com/ynjch97/ynjch97/blob/master/photos/웹툰앱결과1.gif?raw=true" style="width: 30%; height: auto; margin-right: 35px;" />
-        <img src="https://github.com/ynjch97/ynjch97/blob/master/photos/웹툰앱결과2.gif?raw=true" style="width: 30%; height: auto;" />
+        <img src="https://github.com/ynjch97/ynjch97/blob/main/photos/웹툰앱결과1.gif?raw=true" style="width: 30%; height: auto; margin-right: 35px;" />
+        <img src="https://github.com/ynjch97/ynjch97/blob/main/photos/웹툰앱결과2.gif?raw=true" style="width: 30%; height: auto;" />
     </div>
 
 - Tiktok 클론 코딩 : https://nomadcoders.co/tiktok-clone/lobby
@@ -294,7 +294,7 @@ dependencies:
   http: ^1.2.1 # 버전 정보 기재
 ```
 - `pubspec.yaml` : VSCode 에서 저장 즉시 바로 패키지 설치 (아래와 같이 버튼을 눌러 설치할 수도 있음)
-![10](https://github.com/ynjch97/ynjch97/blob/master/photos/10.png?raw=true)
+![10](https://github.com/ynjch97/ynjch97/blob/main/photos/10.png?raw=true)
 
 ### 5-1-1. Font Awesome
 - [Font Awesome](https://fontawesome.com/icons) :무료 아이콘 (브랜드 로고 有)
@@ -324,7 +324,7 @@ dependencies:
 
 # 6. 개발 시 참고
 - `Error Lens` Extension 설치 > 에러 내용을 바로 볼 수 있게 해줌
-![8](https://github.com/ynjch97/ynjch97/blob/master/photos/8.png?raw=true)
+![8](https://github.com/ynjch97/ynjch97/blob/main/photos/8.png?raw=true)
 
 ## 6-1. Widget Inspector Page
 - Widget 구조 파악
@@ -333,12 +333,12 @@ dependencies:
 - Widget Tree : tree 구조로 파악 가능
 - Layout Explorer : 옵션 값을 변경하여 미리보기 가능 (소스 변경 X)
 - Widget Details Tree : 모든 속성값 확인 가능
-![5](https://github.com/ynjch97/ynjch97/blob/master/photos/5.png?raw=true)
+![5](https://github.com/ynjch97/ynjch97/blob/main/photos/5.png?raw=true)
 
 ## 6-2. 코드 블록 단위 이동
 - 선택한 라인 좌측의 노란 전구 클릭 (or `Ctrl` + `.`)
 - 특정 Widget 코드 블록을 다른 Widget 하위로 이동 시 > `Wrap with ~` 클릭
-![7](https://github.com/ynjch97/ynjch97/blob/master/photos/7.png?raw=true)
+![7](https://github.com/ynjch97/ynjch97/blob/main/photos/7.png?raw=true)
   - `Wrap with widget...` : 직접 입력하여 사용할 수 있도록 틀만 제공
   - `Remove this widget` : 감싸고 있던 Widget 제거 가능
 - 재사용 가능한 Widget 생성 시 > `Extract Widget` 클릭
@@ -353,7 +353,7 @@ dependencies:
 
 ## 7-2. VSCode 에서 시뮬레이터 활용
 - UI 에서 overflow 발생 시 아래와 같이 안내됨
-![9](https://github.com/ynjch97/ynjch97/blob/master/photos/9.png?raw=true)
+![9](https://github.com/ynjch97/ynjch97/blob/main/photos/9.png?raw=true)
 
 # 8. main.dart 개발
 
@@ -1860,7 +1860,7 @@ class TikTokApp extends ConsumerWidget {
 > firebase --version
 13.11.2
 ```
-![11](https://github.com/ynjch97/ynjch97/blob/master/photos/11.png?raw=true)
+![11](https://github.com/ynjch97/ynjch97/blob/main/photos/11.png?raw=true)
 - macOS > `curl -sL https://firebase.tools | bash` 입력
 
 ### 26-1-1. Flutter 앱에 Firebase 추가
@@ -2299,7 +2299,7 @@ PS C:\Users\YNJCH\Flutter\tiktok_clone> firebase deploy --only functions
 (생략)
 +  Deploy complete!
 ```
-![12](https://github.com/ynjch97/ynjch97/blob/master/photos/12.png?raw=true)
+![12](https://github.com/ynjch97/ynjch97/blob/main/photos/12.png?raw=true)
 
 ### 30-2-3. firebase deploy (오류 해결하기)
 - 오류 발생 시 아래와 같이 해결 (~never read 내용만 주석하였더니 해결됨)
