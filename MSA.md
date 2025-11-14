@@ -1,0 +1,8 @@
+- MSA란? [https://wooaoe.tistory.com/57](https://wooaoe.tistory.com/57)
+- MSA의 개념 [http://clipsoft.co.kr/wp/blog/%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98msa-%EA%B0%9C%EB%85%90/](http://clipsoft.co.kr/wp/blog/%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98msa-%EA%B0%9C%EB%85%90/)
+- MSA의 필요성 [https://www.samsungsds.com/kr/insights/msa.html](https://www.samsungsds.com/kr/insights/msa.html)
+- MSA의 필요성 2 [https://gwang920.github.io/msa/MSA/](https://gwang920.github.io/msa/MSA/)
+- Istio 패턴 [https://azderica.github.io/00-architecture-istio/](https://azderica.github.io/00-architecture-istio/)
+- SAGA 패턴 [https://azderica.github.io/01-architecture-msa/](https://azderica.github.io/01-architecture-msa/)
+- CQRS 패턴 [https://azderica.github.io/02-architecture-msa/](https://azderica.github.io/02-architecture-msa/)
+- MSA 구성 요소 [https://wonit.tistory.com/490](https://wonit.tistory.com/490)

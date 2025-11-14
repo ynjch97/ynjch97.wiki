@@ -1,0 +1,56 @@
+# 📑 Python
+
+## 1. 설치
+- [Python 다운로드 페이지](http://www.python.org/downloads)
+- "Add Python 3.7 to PATH" 옵션 선택하여 install
+- 아래와 같이 버전 확인
+``` cmd 
+C:\Users\xxx> python -V
+Python 3.8.5
+```
+
+### 1-1. Python 개발 실습
+- Nomad Coders [Python으로 웹 스크래퍼 만들기](https://nomadcoders.co/python-for-beginners)
+
+### 1-2. Replit
+- Python 코드를 작성하려고 하는 웹 사이트 (https://replit.com/)
+- Home > Create > Python 선택 > 사용할 Sandbox 를 만들어줌 (Python 코드 작성, 파일 생성 등의 작업 가능)
+- Title 설정 후 `Create Repl`
+
+## 2. 파이썬 IDLE
+- 기본으로 설치되는 파이썬 IDLE 에디터
+- IDLE Shell > File > New File > 코드 작성
+``` python
+a = 3
+b = 2
+
+if a < b :
+    print("b is bigger than a")
+
+if a > b :
+    print("a is bigger than b")
+```
+- F5 키 또는 Run > Run Module 을 클릭하여 실행
+- IDLE Shell 에 출력된 결과 확인
+- cmd 창에서도 확인 가능 (ctrl + R > cmd 입력 후 엔터)
+```
+python D:\STUDY\git\Python/0123-1.py 
+```
+
+## 3. 파이참(Pycharm)
+- [Pycharm 공식 다운로드 페이지](http://www.jetbrains.com/pycharm/download)
+- 파이썬 전용 에디터로서 별도의 Extension이나 플러그인을 따로 설치할 필요가 없음
+- Community용으로 다운로드 후 실행
+- Next > Next > Next > Install > Finish
+
+### 3-1. 파이참 실행하기
+- [Pycharm 실행하기](https://leirbag.tistory.com/42)
+
+# 📑 웹 크롤링(Web Crawling)
+
+## 1. Web Crawling
+- 웹 크롤링 관련 설명 https://wikidocs.net/135794
+- 크롬 드라이버 설치
+  - Chrome 메뉴 > 도움말 > Chrome 정보 > 업데이트 안되었으면 `다시 시작` > 버전 정보 확인 (137.0.7151.56)
+  - *selenium이라는 패키지가 2022년 4월에 4.6 버전으로 업데이트 되기 전까지는 크롬 드라이버를 매번 크롬 버전에 맞춰서 설치해주어야 했지만, 더 이상 그런 번거로운 일을 하지 않아도 됩니다.*
+- 정적/동적 페이지의 Python 패키지
