@@ -178,7 +178,7 @@ Navigator.push(
   },
   "dart.previewFlutterUiGuides": true,
 ```
-![6](https://github.com/ynjch97/YNJCH_WIKI/blob/master/photos/6.png?raw=true)
+![6](https://github.com/ynjch97/ynjch97/blob/main/photos/6.png?raw=true)
 
 ## 2. Arguments of a constant creation must be constant expressions
 ``` dart
