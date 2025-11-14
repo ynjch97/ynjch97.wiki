@@ -13,3 +13,7 @@
 |구현과 실현|데이터로부터의 학습 실현|복잡한 문제 해결을 위한 지능의 구현|
 |개발 목표|스스로 학습하는 알고리즘 개발|인간을 닮은 지능적인 시스템 개발|
 
+<br/>
+<div style="width=100%; display: flex; justify-content: center;">
+    <img src="https://github.com/ynjch97/ynjch97/blob/main/photos/machineLearning/2.png?raw=true" style="width: 50%; height: auto;" />
+</div>
