@@ -1,6 +1,7 @@
 ## 인공지능학과
 - [AI Tool](https://github.com/ynjch97/ynjch97/wiki/AI-Tool) ver.250527
 - [IoT](https://github.com/ynjch97/ynjch97/wiki/IoT) ver.250325
+- [Machine Learning](https://github.com/ynjch97/ynjch97/wiki/Machine-Learning) ver.251114
 - [DataScience](https://github.com/ynjch97/ynjch97/wiki/DataScience) ver.250325
 - [Transformer](https://github.com/ynjch97/ynjch97/wiki/Transformer) ver.250415
 
