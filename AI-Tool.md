@@ -70,9 +70,9 @@ $ claude
 ## OpenAI
 - Codex CLI
   - 터미널에서 실행되는 경량 코딩 에이전트
-  - 2025년 9월 코딩 특화 모델인 GPT-5-Codex 출시
+  - 2025년 9월 코딩 특화 모델인 GPT-5-Codex 출시 (2026년 2월 GPT-5.3-Codex)
   - Codex Cloud를 통해 장시간 독립적으로 작업을 위임할 수 있음
-  - 작동 방식
+- Codex CLI 작동 방식
 ```
 1. 프로젝트 디렉토리에서 codex 명령어 실행
 2. 자연어로 작업 요청 (예: "이 버그를 고쳐줘")
@@ -80,18 +80,54 @@ $ claude
 4. 필요한 파일들을 수정하고 테스트 실행
 5. 결과를 검증하고 추가 개선 제안
 ```
+- OS 환경
+  - 안정적인 사용을 위해 WSL(Windows Subsystem for Linux) 환경을 권장+
+  - 2025년 11월 업데이트: Windows Agent 모드 도입
+    - 네이티브 Windows에서의 사용이 크게 개선됨
+    - 파일 읽기/쓰기, 명령어 실행이 승인 없이 가능 (작업 폴더 내에서)
 
 ### 관련 링크
 - 공식 문서 https://openai.com/index/introducing-upgrades-to-codex
 - 공식 Github https://github.com/openai/codex
+- 가격 https://developers.openai.com/codex/pricing
+- CLI 설치 https://developers.openai.com/codex/cli
 - [GPT5 Codex CLI 사용방법(설치방법) - OpenAI Codex CLI 시작하기](https://goddaehee.tistory.com/402)
-- GPT-5.3-Codex (2026년 2월)
 
+### Codex CLI 설치하기
+- 확인사항
+  - ChatGPT Plus, Pro, Business, Enterprise 구독 중 하나 보유
+  - OS : macOS, Linux (공식 지원) / Windows (실험적, WSL 권장)
+  - Node.js 22+ (npm으로 설치 시 필요. Homebrew나 바이너리 직접 다운로드 시 불필요)
+  - Git (선택, 버전 관리 기능 활용 시 필요)
+- Node.js 설치
+  - Node.js 공식 사이트에서 Windows Installer 다운로드 https://nodejs.org/en/download/
+  - `Get Node.js® v24.15.0 LTS for Windows using Docker with npm`
+  - `.msi` 파일 다운로드 및 실행
+  - `Next` > `Next` > 경로 `C:\Program Files\nodejs\` > 기본 설정으로 `Next` > 체크박스 해제(Chocolatey까지 같이 설치 X) > `Install`
+- 설치 및 초기 설정
+``` bash
 
+# PowerShell 또는 Command Prompt에서 진행 
+
+# 1. 설치
+npm install -g @openai/codex
+
+# Windows Defender 예외 추가 (필요시)
+# C:\Users\[사용자명]\AppData\Roaming\npm\node_modules\@openai\codex
+
+# 2. 첫 실행 (자동으로 인증 프롬프트)
+codex
+
+# 3. 재인증이 필요한 경우
+# (사실 /logout, 이후 /logint 하면 된다.)
+rm ~/.codex/auth.json
+
+# 문제 발생 시 관리자 권한으로 실행
+```
 
 ## AI CLI 도구 비교
 |도구|작업 범위|독립성|특화 분야|
 |---|---|---|---|
-|OpenAI Codex CLI|프로젝트 전체|장시간 독립 작업|에이전틱 코딩|
+|OpenAI Codex CLI|프로젝트 전체|**장시간 독립 작업**|에이전틱 코딩|
 |GitHub Copilot CLI|개별 명령어|즉시 응답|명령어 제안|
 |Claude Code|프로젝트 수준|대화형 작업|컨텍스트 이해|
