@@ -35,6 +35,8 @@ Setting up Claude Code...
 
 ✅ Installation complete!
 
+# --------------------------------------------------------
+
 # 설치 위치 확인
 PS> Get-ChildItem -Path $HOME -Recurse -Filter claude.exe -ErrorAction SilentlyContinue
 # C:\Users\YunJi\.local\bin
