@@ -1,16 +1,16 @@
-## Claude
+# Claude
 - Claude Code 2.0 (2025년 9월 말 출시)
   - 터미널 전용 도구에서 VS Code까지 확장
   - 체크포인트와 서브에이전트 기능 추가
 
-### 관련 링크
+## 관련 링크
 - Claude 코드 4.5 https://www.anthropic.com/news/claude-sonnet-4-5
 - Claude 코드 활용법 https://www.anthropic.com/news/enabling-claude-code-to-work-more-autonomously
 - [Claude Code CLI (1) - 기본 사용 방법 (클로드 코드 기초 - 기본 명령어 사용 방법)](https://goddaehee.tistory.com/372)
 - [Claude Code 사용방법(설치방법) - Claude Code 시작하기 (Windows 환경[wsl 미사용] - 클로드 코드 사용방법(설치방법))](https://goddaehee.tistory.com/370)
 - [Claude Code 2.0(클로드 코드 2.0) 설치 - (Claude Code 1.0에서 2.0 업그레이드 하기)](https://goddaehee.tistory.com/407)
 
-### Claude Code 2.0 설치하기
+## Claude Code 2.0 설치하기
 - Native Installer
   - 자동 업데이트, 깔끔한 관리(/usr/local/bin에 설치되어 PATH 관리 쉬움)
   - Node.js 불필요(npm/bun 설치하지 않아도 됨)
@@ -67,7 +67,7 @@ $ claude
 # 2. login method 설정 (Claude account with subscription - 유료 사용자)
 ```
 
-## OpenAI
+# OpenAI
 - Codex CLI
   - 터미널에서 실행되는 경량 코딩 에이전트
   - 2025년 9월 코딩 특화 모델인 GPT-5-Codex 출시 (2026년 2월 GPT-5.3-Codex)
@@ -86,14 +86,14 @@ $ claude
     - 네이티브 Windows에서의 사용이 크게 개선됨
     - 파일 읽기/쓰기, 명령어 실행이 승인 없이 가능 (작업 폴더 내에서)
 
-### 관련 링크
+## 관련 링크
 - 공식 문서 https://openai.com/index/introducing-upgrades-to-codex
 - 공식 Github https://github.com/openai/codex
 - 가격 https://developers.openai.com/codex/pricing
 - CLI 설치 https://developers.openai.com/codex/cli
 - [GPT5 Codex CLI 사용방법(설치방법) - OpenAI Codex CLI 시작하기](https://goddaehee.tistory.com/402)
 
-### Codex CLI 설치하기
+## Codex CLI 설치하기
 - 확인사항
   - ChatGPT Plus, Pro, Business, Enterprise 구독 중 하나 보유
   - OS : macOS, Linux (공식 지원) / Windows (실험적, WSL 권장)
@@ -104,13 +104,24 @@ $ claude
   - `Get Node.js® v24.15.0 LTS for Windows using Docker with npm`
   - `.msi` 파일 다운로드 및 실행
   - `Next` > `Next` > 경로 `C:\Program Files\nodejs\` > 기본 설정으로 `Next` > 체크박스 해제(Chocolatey까지 같이 설치 X) > `Install`
+  - 설치 확인
+``` bash
+PS C:\Users\YunJi> node -v
+v24.15.0
+PS C:\Users\YunJi> npm -v
+npm : C:\Program Files\nodejs\npm.ps1 파일을 로드할 수 없습니다.
+
+# PowerShell 보안 정책 때문에 npm 막힌 것 → RemoteSigned로 해결
+# 사용자 범위 완화
+PS C:\Users\YunJi> Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+PS C:\Users\YunJi> npm -v                                             
+11.12.1
+```
 - 설치 및 초기 설정
 ``` bash
-
-# PowerShell 또는 Command Prompt에서 진행 
-
 # 1. 설치
 npm install -g @openai/codex
+# added 2 packages in 6s (-> 성공)
 
 # Windows Defender 예외 추가 (필요시)
 # C:\Users\[사용자명]\AppData\Roaming\npm\node_modules\@openai\codex
@@ -125,7 +136,7 @@ rm ~/.codex/auth.json
 # 문제 발생 시 관리자 권한으로 실행
 ```
 
-## AI CLI 도구 비교
+# AI CLI 도구 비교
 |도구|작업 범위|독립성|특화 분야|
 |---|---|---|---|
 |OpenAI Codex CLI|프로젝트 전체|**장시간 독립 작업**|에이전틱 코딩|
