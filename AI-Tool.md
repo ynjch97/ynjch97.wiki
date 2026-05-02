@@ -5,6 +5,11 @@
 - Claude 코드 4.5 https://www.anthropic.com/news/claude-sonnet-4-5
 - Claude 코드 활용법 https://www.anthropic.com/news/enabling-claude-code-to-work-more-autonomously
 
+### 관련 링크
+- [Claude Code CLI (1) - 기본 사용 방법 (클로드 코드 기초 - 기본 명령어 사용 방법)](https://goddaehee.tistory.com/372)
+- [Claude Code 사용방법(설치방법) - Claude Code 시작하기 (Windows 환경[wsl 미사용] - 클로드 코드 사용방법(설치방법))](https://goddaehee.tistory.com/370)
+- [Claude Code 2.0(클로드 코드 2.0) 설치 - (Claude Code 1.0에서 2.0 업그레이드 하기)](https://goddaehee.tistory.com/407)
+
 ### Claude Code 2.0 설치하기
 - Native Installer
   - 자동 업데이트, 깔끔한 관리(/usr/local/bin에 설치되어 PATH 관리 쉬움)
@@ -56,5 +61,9 @@ PS> claude --version
 ``` bash
 # Claude Code 실행
 $ claude
+
+# Welcome to Claude Code v2.1.126
+# 1. text style 설정
+# 2. login method 설정 (Claude account with subscription - 유료 사용자)
 ```
 
