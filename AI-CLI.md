@@ -152,12 +152,6 @@ rm ~/.codex/auth.json
 ``` bash
 > /model # 모델 설정 (5.5 -> medium)
 > /personality # 말투/스타일 변경 (Pragmatic)
-> /ide # VS Code 현재 상태를 Codex가 읽게 함
-> /init # 프로젝트용 AI 지침 파일 AGENTS.md 생성
-> /plan # 계획 모드 (바로 수정 안 하고 분석/변경 계획/영향 범위를 먼저 보여줘 대규모 수정 시 좋음)
-> /review # 현재 변경사항 리뷰 (버그 / 타입 문제 / 보안 이슈 / 리팩토링 포인트 검사)
-> /diff # git diff 표시
-> /new # 새 채팅 시작
 ```
 
 ## Codex CLI 보안 설정
@@ -183,6 +177,117 @@ rm ~/.codex/auth.json
   codex --sandbox workspace-write --ask-for-approval on-request
 }
 > cx
+```
+
+## CLI 사용
+- 2026 신규 명령어 & 플래그
+``` bash
+# 세션 관리
+codex resume              # 이전 세션 목록에서 선택하여 재개
+codex resume --last       # 마지막 세션 바로 재개
+codex fork                # 현재 세션에서 새 스레드 분기
+
+# 비대화형 실행
+codex exec "작업 지시"    # 비대화형으로 즉시 실행
+
+# 클라우드 작업
+codex cloud               # 클라우드 작업 관리 (chatgpt.com/codex 연동)
+
+# 기능 관리
+codex features list       # 사용 가능한 feature flag 목록
+codex features enable <name>   # 특정 기능 활성화
+codex features disable <name>  # 특정 기능 비활성화
+
+# 셸 자동완성
+codex completion bash     # bash 자동완성 스크립트 생성
+codex completion zsh      # zsh 자동완성 스크립트 생성
+codex completion fish     # fish 자동완성 스크립트 생성
+
+# 패치 적용
+codex apply <file>        # diff/patch 파일 적용
+
+# 주요 신규 플래그
+codex --full-auto         # Full Access 모드로 바로 시작
+codex --profile <name>    # 특정 설정 프로필로 실행
+codex --sandbox           # 샌드박스 환경에서 실행
+codex --search            # 웹 검색 활성화
+codex --add-dir <path>    # 추가 디렉토리를 컨텍스트에 포함
+```
+- Codex CLI에서 설정
+``` bash
+> /ide # VS Code 현재 상태를 Codex가 읽게 함
+> /permissions # Codex 자동 실행 권한 설정
+
+> /init # 프로젝트용 AI 지침 파일 AGENTS.md 생성
+
+> /plan # 계획 모드 (바로 수정 안 하고 분석/변경 계획/영향 범위를 먼저 보여줘 대규모 수정 시 좋음)
+> /review # 현재 변경사항 리뷰 (버그/타입 문제/보안 이슈/리팩토링 포인트 검사)
+
+> /status # 세션 상태 확인 (현재 세션의 설정 정보와 토큰 사용량을 표시)
+> /compact # 대화 요약 (컨텍스트 한계에 도달하기 전에 사용하여 토큰 사용량을 줄이면 대화를 계속 이어갈 수 있음)
+> /new # 새 채팅 시작
+
+> /diff # git diff 표시 (추적되지 않는(untracked) 파일도 포함)
+```
+- `AGENTS.md` 사용 예시
+``` md
+# AGENTS.md 예시 파일
+## 프로젝트 개요
+- React + TypeScript + Node.js 풀스택 앱
+- PostgreSQL 데이터베이스 사용
+- Jest + Cypress 테스트 환경
+
+## 코딩 규칙
+- ESLint + Prettier 사용
+- 함수형 컴포넌트 + Hooks 선호
+- API 에러는 try-catch로 처리
+
+## 테스트 실행 방법
+- npm run test        # 유닛 테스트
+- npm run test:e2e    # E2E 테스트
+- npm run test:watch  # 개발 중 테스트
+
+## PR 메시지 형식
+- feat: 새로운 기능
+- fix: 버그 수정
+- refactor: 리팩토링
+```
+
+## 활용 시나리오
+- 대화형/명령어 모드 사용
+- 멀티모달 사용
+``` bash
+# 이미지와 함께 요청 (-i / --image 플래그)
+codex "이 에러를 고쳐줘" -i error-screenshot.png
+codex "이 UI를 개선해줘" --image design-mockup.webp
+
+# 공식 지원 포맷: PNG, JPEG
+```
+## 문제 발생 시 해결 방법
+``` bash
+# 인증 문제
+문제: "401 AK/SK errors" 또는 인증 실패
+해결: .env 파일의 OPENAI_API_KEY 삭제 또는 이름 변경
+      codex login으로 다시 인증
+
+# 모델 호환성 오류
+문제: "404 This model is only supported in v1/responses"
+해결: /model 명령어로 GPT-5.1-Codex로 변경
+
+# 터미널 시작 실패
+문제: "Terminal errored - An unexpected error occurred"
+해결: npm i -g @openai/codex@latest 로 최신 버전 업데이트
+      WSL 환경에서 실행 (Windows 사용자)
+
+# PR 생성 실패
+문제: GitHub PR 생성이 계속 실패
+해결: GitHub 토큰 권한 확인
+      Repository settings에서 Actions 권한 확인
+
+# 성능 개선
+문제: 응답이 너무 느림
+해결: 로컬 프로젝트 크기 최적화 (.gitignore 확인)
+      /model 명령어로 더 빠른 모델 선택
 ```
 
 # AI CLI 도구 비교
