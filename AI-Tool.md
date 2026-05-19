@@ -159,6 +159,8 @@ rm ~/.codex/auth.json
 > /diff # git diff 표시
 > /new # 새 채팅 시작
 ```
+
+## Codex CLI 보안 설정
 - Sandbox Policy 보안 설정
   - `--sandbox` 플래그, 파일시스템/네트워크 접근 범위 제어
   - `read-only` : 읽기만 가능
