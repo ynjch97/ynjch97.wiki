@@ -117,7 +117,7 @@ PS C:\Users\YunJi> Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 PS C:\Users\YunJi> npm -v                                             
 11.12.1
 ```
-- 설치 및 초기 설정
+- 설치
 ``` bash
 # 1. 설치
 npm install -g @openai/codex
@@ -134,6 +134,53 @@ codex
 rm ~/.codex/auth.json
 
 # 문제 발생 시 관리자 권한으로 실행
+```
+
+## Codex CLI 초기 설정
+- 초기 설정
+``` bash
+# "Sign in with ChatGPT" 선택 -> ChatGPT 계정으로 로그인
+
+# 인증 상태 확인
+codex --version
+# codex-cli 0.131.0
+
+# 인증 파일 삭제 (재인증 필요시)
+rm ~/.codex/auth.json
+```
+- Codex CLI에서 설정
+``` bash
+> /model # 모델 설정 (5.5 -> medium)
+> /personality # 말투/스타일 변경 (Pragmatic)
+> /ide # VS Code 현재 상태를 Codex가 읽게 함
+> /init # 프로젝트용 AI 지침 파일 AGENTS.md 생성
+> /plan # 계획 모드 (바로 수정 안 하고 분석/변경 계획/영향 범위를 먼저 보여줘 대규모 수정 시 좋음)
+> /review # 현재 변경사항 리뷰 (버그 / 타입 문제 / 보안 이슈 / 리팩토링 포인트 검사)
+> /diff # git diff 표시
+> /new # 새 채팅 시작
+```
+- Sandbox Policy 보안 설정
+  - `--sandbox` 플래그, 파일시스템/네트워크 접근 범위 제어
+  - `read-only` : 읽기만 가능
+  - `workspace-write` : 워크스페이스 내 파일 편집/명령어 실행 가능 (네트워크 차단)
+  - `danger-full-access` : 모든 제한 해제 (네트워크 포함) (클로드의 `claude --dangerously-skip-permissions`와 유사)
+- Approval Policy 보안 설정
+  - `--ask-for-approval` 플래그, 승인 시점 제어
+  - `on-request` : 워크스페이스 외부 편집이나 네트워크 접근 시 승인 요청
+  - `untrusted` : 안전한 읽기만 자동 실행, 상태 변경 시 승인 필요
+  - `never` : 모든 승인 프롬프트 비활성화
+- `workspace-write` + `on-request` 조합 => `codex --sandbox workspace-write --ask-for-approval on-request`
+  - `workspace-write` : 현재 프로젝트 폴더 내부는 수정 가능, 네트워크는 차단
+  - `on-request` : 위험 작업만 승인 요청, 일반 수정은 자동 진행
+``` bash
+# 보안 설정하여 실행
+> codex --sandbox workspace-write --ask-for-approval on-request
+
+# alias 등록 및 실행
+> function cx {
+  codex --sandbox workspace-write --ask-for-approval on-request
+}
+> cx
 ```
 
 # AI CLI 도구 비교
