@@ -181,6 +181,7 @@ rm ~/.codex/auth.json
 
 ## CLI 사용
 - 2026 신규 명령어 & 플래그
+  - `codex resume --last`를 사용하면 마지막 세션을 바로 이어서 작업할 수 있음
 ``` bash
 # 세션 관리
 codex resume              # 이전 세션 목록에서 선택하여 재개
