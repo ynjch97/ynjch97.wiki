@@ -1,11 +1,11 @@
-# AI CLI 도구 비교
+# 1. AI CLI 도구 비교
 |도구|작업 범위|독립성|특화 분야|
 |---|---|---|---|
 |OpenAI Codex CLI|프로젝트 전체|**장시간 독립 작업**|에이전틱 코딩|
 |GitHub Copilot CLI|개별 명령어|즉시 응답|명령어 제안|
 |Claude Code|프로젝트 수준|대화형 작업|컨텍스트 이해|
 
-# OpenAI
+# 2. OpenAI
 - Codex CLI
   - 터미널에서 실행되는 경량 코딩 에이전트
   - 2025년 9월 코딩 특화 모델인 GPT-5-Codex 출시 (2026년 2월 GPT-5.3-Codex)
@@ -24,14 +24,14 @@
     - 네이티브 Windows에서의 사용이 크게 개선됨
     - 파일 읽기/쓰기, 명령어 실행이 승인 없이 가능 (작업 폴더 내에서)
 
-## 관련 링크
+## 2-1. 관련 링크
 - 공식 문서 https://openai.com/index/introducing-upgrades-to-codex
 - 공식 Github https://github.com/openai/codex
 - 가격 https://developers.openai.com/codex/pricing
 - CLI 설치 https://developers.openai.com/codex/cli
 - [GPT5 Codex CLI 사용방법(설치방법) - OpenAI Codex CLI 시작하기](https://goddaehee.tistory.com/402)
 
-## Codex CLI 설치하기
+## 2-2. Codex CLI 설치하기
 - 확인사항
   - ChatGPT Plus, Pro, Business, Enterprise 구독 중 하나 보유
   - OS : macOS, Linux (공식 지원) / Windows (실험적, WSL 권장)
@@ -74,7 +74,7 @@ rm ~/.codex/auth.json
 # 문제 발생 시 관리자 권한으로 실행
 ```
 
-## Codex CLI 초기 설정
+## 2-3. Codex CLI 초기 설정
 - 초기 설정
 ``` bash
 # "Sign in with ChatGPT" 선택 -> ChatGPT 계정으로 로그인
@@ -92,7 +92,7 @@ rm ~/.codex/auth.json
 > /personality # 말투/스타일 변경 (Pragmatic)
 ```
 
-## Codex CLI 보안 설정
+## 2-4. Codex CLI 보안 설정
 - Sandbox Policy 보안 설정
   - `--sandbox` 플래그, 파일시스템/네트워크 접근 범위 제어
   - `read-only` : 읽기만 가능
@@ -117,7 +117,7 @@ rm ~/.codex/auth.json
 > cx
 ```
 
-## CLI 사용
+## 2-5. CLI 사용
 - 2026 신규 명령어 & 플래그
   - `codex resume --last`를 사용하면 마지막 세션을 바로 이어서 작업할 수 있음
 ``` bash
@@ -192,7 +192,7 @@ codex --add-dir <path>    # 추가 디렉토리를 컨텍스트에 포함
 - refactor: 리팩토링
 ```
 
-## OpenAI API 키
+## 2-6. OpenAI API KEY
 - https://platform.openai.com/api-keys 접속 -> 로그인
 - Create new secret key
 - `You` -> `키 이름 설정` -> Project `Default project` -> Permissions `All`
@@ -215,8 +215,40 @@ load_dotenv()
 api_key = os.getenv("OPENAI_API_KEY")
 print(api_key)
 ```
+- KEY 는 Github 에 Commit 하지 않도록 주의
 
-## 활용 시나리오
+### 2-6-1. 비용 발생
+- 비용 확인 : https://platform.openai.com/usage
+- 사용량 기반 과금
+  - 임베딩의 경우 문서 100개, 뉴스 1000개 정도는 몇백 원~몇천 원 수준 *(ex. text-embedding-3-small)*
+  - GPT 답변 생성이 더 비쌈 (입력 토큰 + 출력 토큰 기준으로 과금)
+
+| 기능           | 비용 발생 여부 |
+| :------------: | :--------: |
+| GPT 답변 생성    | O        |
+| 문서 임베딩 생성    | O        |
+| FAISS 검색     | X        |
+| FastAPI 서버   | X        |
+| 로컬 Python 실행 | X        |
+- 데이터를 너무 많이 돌리지 않도록 주의, 개발 초기에는 샘플 데이터로 테스트 권장
+``` py
+# 아래와 같이 돌려서 비용이 많이 나오지 않도록 주의
+for article in articles:
+    gpt_call(article)
+```
+- 임베딩 최소화 : 문서 바뀔 때만 임베딩 다시 생성
+- 질문 테스트 최소화 : 예시 3가지 정도만 테스트
+
+### 2-6-2. Usage Limit 설정
+- https://platform.openai.com/settings/organization/limits
+- `Buy credits` -> 결제수단 등록 `Add payment details`
+  - https://platform.openai.com/settings/organization/billing/overview
+  - Initial credit purchase : `$10`
+  - Auto recharge : `OFF`
+- `Edit budget` -> `$5`
+- `80% usage alert` 설정
+
+## 2-7. 활용 시나리오
 - 대화형/명령어 모드 사용
 - 멀티모달 사용
 ``` bash
@@ -226,7 +258,8 @@ codex "이 UI를 개선해줘" --image design-mockup.webp
 
 # 공식 지원 포맷: PNG, JPEG
 ```
-## 문제 발생 시 해결 방법
+
+## 2-8. 문제 발생 시 해결 방법
 ``` bash
 # 인증 문제
 문제: "401 AK/SK errors" 또는 인증 실패
@@ -253,7 +286,7 @@ codex "이 UI를 개선해줘" --image design-mockup.webp
       /model 명령어로 더 빠른 모델 선택
 ```
 
-## 채팅 기록 삭제
+## 2-9. 채팅 기록 삭제
 - VSCode 에서 대화한 내역 수동 삭제 
   - 일반적으로 AI 확장 프로그램은 사용자 편의를 위해 대화 기록을 기기에 로컬로 캐싱해 둠
   - 다음 문제 방지를 위해 수동으로 폴더에 접근해 캐시와 세션을 지워주는 것이 좋음
@@ -268,19 +301,19 @@ codex "이 UI를 개선해줘" --image design-mockup.webp
   - (선택 사항) 과거에 보관 처리된 대화 기록까지 모두 지우고 싶다면 `archived_sessions` 폴더도 함께 삭제
 - 출처 : https://ssha-pada.tistory.com/106#google_vignette
 
-# Claude
+# 3. Claude
 - Claude Code 2.0 (2025년 9월 말 출시)
   - 터미널 전용 도구에서 VS Code까지 확장
   - 체크포인트와 서브에이전트 기능 추가
 
-## 관련 링크
+## 3-1. 관련 링크
 - Claude 코드 4.5 https://www.anthropic.com/news/claude-sonnet-4-5
 - Claude 코드 활용법 https://www.anthropic.com/news/enabling-claude-code-to-work-more-autonomously
 - [Claude Code CLI (1) - 기본 사용 방법 (클로드 코드 기초 - 기본 명령어 사용 방법)](https://goddaehee.tistory.com/372)
 - [Claude Code 사용방법(설치방법) - Claude Code 시작하기 (Windows 환경[wsl 미사용] - 클로드 코드 사용방법(설치방법))](https://goddaehee.tistory.com/370)
 - [Claude Code 2.0(클로드 코드 2.0) 설치 - (Claude Code 1.0에서 2.0 업그레이드 하기)](https://goddaehee.tistory.com/407)
 
-## Claude Code 2.0 설치하기
+## 3-2. Claude Code 2.0 설치하기
 - Native Installer
   - 자동 업데이트, 깔끔한 관리(/usr/local/bin에 설치되어 PATH 관리 쉬움)
   - Node.js 불필요(npm/bun 설치하지 않아도 됨)
