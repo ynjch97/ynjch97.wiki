@@ -1,5 +1,3 @@
-# Kaggle(캐글)
-
 ## 등급
 - Competitions, Datasets, Notebooks, Discussions 요소에서 받은 메달의 등급과 수를 기준으로 나뉨
 - Novice, Contributor(회원 인증), Expert, Master, Grandmaster
