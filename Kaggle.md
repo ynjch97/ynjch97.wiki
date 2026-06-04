@@ -1,6 +1,6 @@
 ## 등급
-- Competitions, Datasets, Notebooks, Discussions 요소에서 받은 메달의 등급과 수를 기준으로 나뉨
 - Novice, Contributor(회원 인증), Expert, Master, Grandmaster
+- Competitions, Datasets, Notebooks, Discussions 요소에서 받은 메달의 등급과 수를 기준으로 나뉨
 
 ## 구성
 - 데이터셋(Datasets): 전 세계 기업 및 연구자가 공유하는 수천 개의 데이터를 무료로 다운로드 및 활용
