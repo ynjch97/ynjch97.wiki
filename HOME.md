@@ -1,9 +1,10 @@
 ## AI
+- [Kaggle](https://github.com/ynjch97/ynjch97/wiki/Kaggle) ver.260605
 - [AI CLI](https://github.com/ynjch97/ynjch97/wiki/AI-CLI) ver.260519
 - [AI-Tech](https://github.com/ynjch97/ynjch97/wiki/AI-Tech) ver.260527
 - [Machine Learning](https://github.com/ynjch97/ynjch97/wiki/Machine-Learning) ver.251114
-- [DataScience](https://github.com/ynjch97/ynjch97/wiki/DataScience) ver.250325
 - [Transformer](https://github.com/ynjch97/ynjch97/wiki/Transformer) ver.250415
+- [DataScience](https://github.com/ynjch97/ynjch97/wiki/DataScience) ver.250325
 
 ## Frontend
 - [HTML](https://github.com/ynjch97/ynjch97/wiki/HTML) ver.200826
