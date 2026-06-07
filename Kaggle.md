@@ -137,12 +137,38 @@
   - 최적화 기법 : **데이터 증강(Data Augmentation)**
   - 다양한 이미지 변환을 적용하여 학습 데이터 다양성 확보
   - 기대 효과 : 데이터 다양성 증가 -> 과적합 방지
-  ![image](https://github.com/ynjch97/ynjch97/blob/main/photos/kaggle/3_Augmentations.png?raw=true)
+```python
+contrast_range=0.2,
+brightness_range=20.,
+hue_range=10.,
+saturation_range=20.,
+blur_and_sharpen=True,
+rotate_range=180.,
+scale_range=0.2,
+shear_range=0.2,
+shift_range=0.2,
+do_mirror=True,
+```
 - 풀링(Pooling)
   - 최적화 기법 : **모델구조 최적화(Model Architecture Optimization)**
   - 마지막 풀링 레이어에 기존 Average Pooling 대신 GeM(Generalized Mean Pooling) 적용
   - 테스트 결과 GeM이 Average Pooling보다 더 우수한 성능을 보임 (특징 추출 성능 향상)
-  ![image](https://github.com/ynjch97/ynjch97/blob/main/photos/kaggle/3_Pooling.png?raw=true)
+```python
+from torch.nn.parameter import Parameter
+def gem(x, p=3, eps=1e-6):
+    return F.avg_pool2d(x.clamp(min=eps).pow(p), (x.size(-2), x.size(-1))).pow(1./p)
+class GeM(nn.Module):
+    def __init__(self, p=3, eps=1e-6):
+        super(GeM,self).__init__()
+        self.p = Parameter(torch.ones(1)*p)
+        self.eps = eps
+    def forward(self, x):
+        return gem(x, p=self.p, eps=self.eps)       
+    def __repr__(self):
+        return self.__class__.__name__ + '(' + 'p=' + '{:.4f}'.format(self.p.data.tolist()[0]) + ', ' + 'eps=' + str(self.eps) + ')'
+model = se_resnet50(num_classes=1000, pretrained='imagenet')
+model.avg_pool = GeM()
+```
 
 ### 3-4-4. 학습 및 테스트(Training and Testing)
 - 1단계
