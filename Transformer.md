@@ -171,7 +171,7 @@
 - Q와 K의 내적으로 유사도(AttentionScore) 계산 → V 가중합 반영
 
 ## 🔶 Scaled Dot-Product Self-Attention
-![alt text](image.png)
+![alt text](https://github.com/ynjch97/ynjch97/blob/main/photos/transformer/1.png?raw=true)
 - QKᵗ : Query와 Key의 내적(dot-product), 유사도 점수
 - dₖ : 스케일 조정(값 폭 안정화)을 위해 루트 씌움
   - 내적값 분산 커져 softmax 출력이 매우 작거나 한쪽으로 치우치는 것을 방지
