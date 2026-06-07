@@ -87,6 +87,7 @@
 ### 3-3. 데이터셋(Dataset)
 - **입력 데이터** : 안저 사진 촬영을 통해 얻은 다수의 망막 이미지
   - Fundus photography(안저 촬영) : 안과에서 특수 카메라(안저 카메라)를 이용해 눈의 가장 안쪽 부위인 안저(Fundus)를 고해상도로 촬영하는 검사
+![image](https://github.com/ynjch97/ynjch97/blob/main/photos/kaggle/3_Image.png?raw=true)
 - 임상의는 각 이미지에 대해 당뇨병성 망막병증의 심각도를 0에서 4까지의 척도로 평가
 
 | 등급 | 의미         |
