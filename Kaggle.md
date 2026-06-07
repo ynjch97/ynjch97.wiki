@@ -87,7 +87,7 @@
 ### 3-3. 데이터셋(Dataset)
 - **입력 데이터** : 안저 사진 촬영을 통해 얻은 다수의 망막 이미지
   - Fundus photography(안저 촬영) : 안과에서 특수 카메라(안저 카메라)를 이용해 눈의 가장 안쪽 부위인 안저(Fundus)를 고해상도로 촬영하는 검사
-![image](https://github.com/ynjch97/ynjch97/blob/main/photos/kaggle/3_Image.png?raw=true)
+  ![image](https://github.com/ynjch97/ynjch97/blob/main/photos/kaggle/3_Image.png?raw=true)
 - 임상의는 각 이미지에 대해 당뇨병성 망막병증의 심각도를 0에서 4까지의 척도로 평가
 
 | 등급 | 의미         |
@@ -121,6 +121,7 @@
   - 효과 : 각 모델의 오류를 상쇄, 여러 모델의 예측 결과를 결합하여 일반화 성능 향상, 과적합 완화
 - 최종 결과물은 8개 CNN 모델의 예측값을 단순 평균(Simple Averaging)내어 생성
   - 하나의 강력한 모델을 사용한 것이 아니라, 여러 CNN 모델을 조합하여 최종 성능을 높임
+  ![image](https://github.com/ynjch97/ynjch97/blob/main/photos/kaggle/3_Model.png?raw=true)
 - 최종 모델 수 : 8개
 - 사용 모델	: Inception-ResNet-v2, Inception-v4, SE-ResNeXt50, SE-ResNeXt101
   - Inception 계열 모델과 ResNet 계열 모델을 함께 사용하는 경우 성능이 잘 나오는 경향이 있다는 의견
@@ -136,10 +137,12 @@
   - 최적화 기법 : **데이터 증강(Data Augmentation)**
   - 다양한 이미지 변환을 적용하여 학습 데이터 다양성 확보
   - 기대 효과 : 데이터 다양성 증가 -> 과적합 방지
+  ![image](https://github.com/ynjch97/ynjch97/blob/main/photos/kaggle/3_Augmentations.png?raw=true)
 - 풀링(Pooling)
   - 최적화 기법 : **모델구조 최적화(Model Architecture Optimization)**
   - 마지막 풀링 레이어에 기존 Average Pooling 대신 GeM(Generalized Mean Pooling) 적용
   - 테스트 결과 GeM이 Average Pooling보다 더 우수한 성능을 보임 (특징 추출 성능 향상)
+  ![image](https://github.com/ynjch97/ynjch97/blob/main/photos/kaggle/3_Pooling.png?raw=true)
 
 ### 3-4-4. 학습 및 테스트(Training and Testing)
 - 1단계
