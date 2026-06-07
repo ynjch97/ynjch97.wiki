@@ -1,9 +1,9 @@
-# 📌 데이터 수집
+# 📌 1. 데이터 수집
 - 데이터 소스별 수집 절차, API 활용 방법, 크롤링 예제 코드를 정리
 
-## Spotify
+## 1-1. Spotify
 
-### 관련 링크
+### 1-1-1. 관련 링크
 - Spotify Web API : https://developer.spotify.com/documentation/web-api
 - Spotify Create App : https://developer.spotify.com/documentation/web-api/concepts/apps
 - Spotify Get Track's Audio Features : https://developer.spotify.com/documentation/web-api/reference/get-audio-features
@@ -13,7 +13,7 @@
   - [https://velog.io/@eunsuh/K-Pop](https://velog.io/@eunsuh/K-Pop-%EC%98%A4%EB%94%94%EC%98%A4-%ED%8A%B9%EC%84%B1-%EB%B6%84%EC%84%9D-%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EB%B0%B0%EA%B2%BD-Spotify-API%EC%99%80-K-Pop#3-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%95%EC%A0%9C)
   - https://conansjh20.tistory.com/54
 
-### 예제
+### 1-1-2. 예제
 - 스포티파이 개발자 페이지 로그인 or 회원가입
 - [개발자 페이지 대시보드](https://developer.spotify.com/dashboard) > `Create app`
 - 생성한 App 에서 `Client ID`, `Client secret` 확인
