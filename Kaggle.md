@@ -116,7 +116,7 @@
 - 적용 이유 : Deep Neural Network가 원본 특징을 충분히 학습 가능
 - 효과 : 데이터의 핵심 특징 유지 / 불필요한 전처리 과정 제거
 
-### 3-4-2. 모델 및 입력 크기(Models and Input sizes)
+#### 3-4-2. 모델 및 입력 크기(Models and Input sizes)
 - 최적화 기법 : **앙상블 학습(Ensemble Learning)**
   - 효과 : 각 모델의 오류를 상쇄, 여러 모델의 예측 결과를 결합하여 일반화 성능 향상, 과적합 완화
 - 최종 결과물은 8개 CNN 모델의 예측값을 단순 평균(Simple Averaging)내어 생성
@@ -129,7 +129,7 @@
 - 입력 크기 : 384, 512
   - 입력 크기가 커질수록 성능이 향상되는 현상을 관찰하여 입력 크기를 키움
 
-### 3-4-3. 손실, 증강, 풀링(Loss, Augmentations, Pooling)
+#### 3-4-3. 손실, 증강, 풀링(Loss, Augmentations, Pooling)
 - 손실 함수(Loss Function)
   - 모든 모델에서 nn.SmoothL1Loss() 사용
   - Ensemble 과정의 일관성과 단순화를 위해 하나의 Loss Function만 사용
@@ -170,7 +170,7 @@ model = se_resnet50(num_classes=1000, pretrained='imagenet')
 model.avg_pool = GeM()
 ```
 
-### 3-4-4. 학습 및 테스트(Training and Testing)
+#### 3-4-4. 학습 및 테스트(Training and Testing)
 - 1단계
   - 더 안정적인 성능 평가를 위해 서로 다른 seed를 사용하여 2개씩 학습
   - Public LB에 과적합되는 것을 방지하기 위해 hyperparameter의 자유도를 최소화
