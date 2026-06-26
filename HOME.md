@@ -25,7 +25,7 @@
 - [JAVA Annotation](https://github.com/ynjch97/ynjch97/wiki/JAVA-Annotation) ver.200901
 - [JPA](https://github.com/ynjch97/ynjch97/wiki/JPA) ver.220126
 - [JPA Hibernate](https://github.com/ynjch97/ynjch97/wiki/JPA-Hibernate) ver.220126
-- [Python](https://github.com/ynjch97/ynjch97/wiki/Python) ver.250910
+- [Python](https://github.com/ynjch97/ynjch97/wiki/Python) ver.260627
 - [Dart](https://github.com/ynjch97/ynjch97/wiki/Dart) ver.240430
 - [Flutter](https://github.com/ynjch97/ynjch97/wiki/Flutter) ver.240709
 - [Flutter Error](https://github.com/ynjch97/ynjch97/wiki/Flutter-Error) ver.240830

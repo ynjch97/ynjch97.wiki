@@ -54,3 +54,26 @@ python D:\STUDY\git\Python/0123-1.py
   - Chrome 메뉴 > 도움말 > Chrome 정보 > 업데이트 안되었으면 `다시 시작` > 버전 정보 확인 (137.0.7151.56)
   - *selenium이라는 패키지가 2022년 4월에 4.6 버전으로 업데이트 되기 전까지는 크롬 드라이버를 매번 크롬 버전에 맞춰서 설치해주어야 했지만, 더 이상 그런 번거로운 일을 하지 않아도 됩니다.*
 - 정적/동적 페이지의 Python 패키지
+
+# 📑 Python 프로젝트 관리
+
+## 1. 가상환경(.venv)
+- 프로젝트마다 라이브러리를 따로 관리하기 위해 독립된 Python 환경을 만드는 것
+- 가상환경 만들기 : `python -m venv .venv`
+- 활성화 : `.venv\Scripts\activate`
+- 아래와 같이 `(.venv)`가 붙는지 확인
+``` bash
+PS D:\STUDY> python -m venv .venv
+PS D:\STUDY> .venv\Scripts\activate
+(.venv) PS D:\STUDY> 
+```
+
+## 2. requirements.txt
+- 필요한 라이브러리 설치
+``` bash
+# pip : Python 라이브러리를 설치하는 프로그램
+pip install openai
+pip install fastapi
+```
+- `requirements.txt`에 저장 : `pip freeze > requirements.txt`
+- 공유 받아 설치하기 : `pip install -r requirements.txt`
