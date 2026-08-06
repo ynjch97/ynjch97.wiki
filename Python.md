@@ -77,3 +77,13 @@ pip install fastapi
 ```
 - `requirements.txt`에 저장 : `pip freeze > requirements.txt`
 - 공유 받아 설치하기 : `pip install -r requirements.txt`
+
+## 3. 캐시 파일
+- `__pycache__ ` 폴더 및 `*.pyc` 파일 : Python이 자동으로 만드는 실행 캐시 파일
+  - `__init__.cpython-310.pyc` : __init__.py를 Python 3.10용 바이트코드로 컴파일한 캐시 파일
+  - `ABC.cpython-310.pyc` : ABC.py를 Python 3.10용 바이트코드로 컴파일한 캐시 파일
+- Git 에 올리지 않는게 일반적으로, 아래와 같이 `.gitignore` 설정
+``` plain
+__pycache__/
+*.pyc
+```
