@@ -89,16 +89,6 @@ index = faiss.IndexFlatIP(matrix.shape[1])
   - Vector Search, Keyword Search 의 비중 조절 가능
 - 합산 전에 점수를 정규화하는 것이 중요
 
-## 🔶 재정렬(Reranker)
-
-## 🔶 LLM Framework
-- LLM 애플리케이션을 개발하기 위한 종합 프레임워크
-
-### LangChain
-
-### LlamaIndex
-- 데이터 인덱싱/검색 강점
-
 ## 🔶 Agent/Workflow Framework
 - Agent의 실행 흐름(State, Node, Edge)을 관리하는 프레임워크
 
@@ -108,6 +98,16 @@ index = faiss.IndexFlatIP(matrix.shape[1])
 ### CrewAI
 
 ### Multi Agent
+
+## 🔶 재정렬(Reranker)
+
+## 🔶 LLM Framework
+- LLM 애플리케이션을 개발하기 위한 종합 프레임워크
+
+### LangChain
+
+### LlamaIndex
+- 데이터 인덱싱/검색 강점
 
 ## 🔶 LLM Model
 
@@ -135,4 +135,49 @@ index = faiss.IndexFlatIP(matrix.shape[1])
 - 파이썬 타입 힌트(Type Hints)를 기반으로 하여 배우기 쉬움
 - 기존 프레임워크 대비 개발 속도가 최대 300% 빠름
 
+## 🔶 AI Model Platform
 
+### Hugging Face
+- 전 세계 AI 연구자와 개발자가 사용하는 오픈소스 AI 생태계 플랫폼 (https://huggingface.co/)
+- AI 모델·데이터셋·데모를 한 곳에서 공유
+- `Hub` : AI 모델의 GitHub와 같은 공간 (모델 개발 → 업로드 → 버전 관리 → 데모 배포까지)
+
+#### Hub의 구성 요소
+- `Model` : AI 모델 저장소 (BERT, GPT, Stable Diffusion)
+- `Dataset` : 학습/평가 데이터 (IMDB, SQuAD, Common Voice)
+- `Space` : 웹 기반 데모 (챗봇, 이미지 생성기)
+
+#### Model
+- 사전학습(pre-trained) 또는 미세조정(fine-tuned) 모델
+- 바로 다운로드 또는 API 호출 가능
+- 주요 모델
+  - BERT : 문장 임베딩 및 문장 이해에 최적화된 모델
+  - GPT-2 : 텍스트 생성 및 대화형 모델
+  - T5 : 텍스트 요약, 번역, 질의응답에 사용
+  - BART : 텍스트 복원 및 생성 최적화 모델
+- 추가 구성 요소
+  - Pipelines : 모델을 즉시 실행할 수 있는 고수준 API
+  - Tokenizers : 텍스트 전처리 라이브러리
+  - Transformers : 모델 호출을 위한 Python 라이브러리
+  - accelerate : 모델 학습 최적화
+  - gradio / streamlit : Python 기반 웹 앱 프레임워크
+
+#### Dataset
+- 공개 데이터의 표준 저장소
+- 학습/검증/테스트 분리
+- 재현성 있는 연구 가능
+- 버전 관리, 스트리밍 로딩 가능
+- 데이터 전처리 없이 바로 사용 가능
+``` python
+from datasets import load_dataset
+
+dataset = load_dataset("imdb")
+print(dataset["train"][0])
+```
+
+#### Space
+- AI 모델을 웹 앱 형태로 시각화
+- Gradio / Streamlit 기반
+- 비개발자도 즉시 체험 가능
+- `Gradio` : AI 모델을 웹에서 테스트하고 공유하는 데 적합
+- `Streamlit` : 보다 정교한 데이터 분석 및 대시보드 애플리케이션에 적합
