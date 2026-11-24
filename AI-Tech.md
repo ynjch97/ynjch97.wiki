@@ -18,7 +18,7 @@
 - 다국어 지원 여부 : 영어 중심으로 학습된 모델은 한국어 텍스트에서 성능 낮을 수 있음
 - 방식 차이 : API 방식(인프라 관리 없이 호출하므로 비용 발생, 데이터가 외부로 전송됨) vs 자체 호스팅 방식(데이터 통제권을 유지, GPU 인프라 필요)
 
-### ● OpenAI text-embedding
+### ▶ OpenAI text-embedding
 - 장점 : API 기반이라 별도의 인프라 없이 사용 가능, 다국어 지원, 프레임워크와 연동이 간편함(LangChain, LlamaIndex 등)
 - 단점 : 데이터 보안 정책이 엄격한 환경에서는 사용 제한됨(텍스트가 OpenAI 서버로 전송), 호출 횟수에 따라 비용 누적됨
 - text-embedding-3 시리즈
@@ -27,7 +27,7 @@
   - `text-embedding-3-small` : 1,536 차원의 벡터 생성
   - `text-embedding-3-large` : 3,072 차원의 벡터 생성, 더 세밀한 의미 구분이 필요한 경우 사용
 
-### ● Sentence-BERT(SBERT)
+### ▶ Sentence-BERT(SBERT)
 - BERT 모델을 문장 유사도 비교에 최적화한 모델
   - BERT : 두 문장의 유사도를 구하기 위해 두 문장을 함께 모델에 넣어 속도가 매우 느림
   - 각 문장을 독립적인 하나의 벡터로 변환하도록 BERT를 재학습시킴
@@ -35,20 +35,20 @@
 - 오픈 소스이므로 자체 서버에서 로컬 실행 가능 (Python 라이브러리 `sentence-transformers`)
 - `all-MiniLM-L6-v2` : 384 차원의 벡터 생성, 모델 크기가 작아서 CPU에서도 실행 가능, 빠른 속도, 영어 텍스트 주로 사용할 때 유용
 
-### ● BGE(BAAI General Embedding)
+### ▶ BGE(BAAI General Embedding)
 - 중국의 BAAI(Beijing Academy of Artificial Intelligence)에서 개발한 모델
 - 검색 품질 향상을 위해 질문 앞에 "Represent this sentence:"와 같은 지시문을 붙이도록 설계
 - `bge-large-en-v1.5` : 1,024 차원의 벡터 생성, 영어 전용 문서 검색, 짧은 문장 매칭, 경량 서버 환경
 - `bge-m3` : 다국어(한국어 우수) RAG, 긴 문서 검색, 하이브리드 검색
 
 
-### ● E5(EmbEddings from bidirEctional Encoder rEpresentations)
+### ▶ E5(EmbEddings from bidirEctional Encoder rEpresentations)
 - Microsoft에서 개발한 모델
 - 지시문 기반으로 설계 ("query:", "passage:" 접두사를 사용하여 질문과 문서를 구분)
 - `e5-large-v2` : 1,024 차원의 벡터 생성
 - `multilingual-e5-large` : 다국어 지원, 한국어에서도 높은 성능
 
-### ● GTE(General Text Embeddings)
+### ▶ GTE(General Text Embeddings)
 - Alibaba에서 개발한 모델
 - `gte-large` : 1,024 차원의 벡터 생성, 지시문 없이도 높은 성능
 - `gte-Qwen2` : 대규모 언어 모델을 기반으로 한 임베딩 모델
@@ -56,7 +56,7 @@
 ## 🔶 Vector DB
 - 벡터를 저장하고, 주어진 벡터와 비슷한 벡터를 검색하는 데이터베이스
 
-### ● FAISS(Facebook AI Similarity Search)
+### ▶ FAISS(Facebook AI Similarity Search)
 - https://wikidocs.net/234014
 - 밀집 벡터의 효율적인 유사도 검색과 클러스터링을 위한 라이브러리
 - 임베딩된 문서들을 저장하고, 질문과 가장 비슷한 문서를 빠르게 찾는 검색 시스템
@@ -78,19 +78,19 @@ faiss.normalize_L2(matrix) # 각 벡터의 L2 길이를 1로 정규화
 index = faiss.IndexFlatIP(matrix.shape[1])
 ```
 
-### ● Chroma
+### ▶ Chroma
 
-### ● pgvector
+### ▶ pgvector
 
-### ● Pinecone
+### ▶ Pinecone
 
-### ● Milvus
+### ▶ Milvus
 
-### ● Weaviate
+### ▶ Weaviate
 
 ## 🔶 검색기(Retriever)
 
-### ● Vector Search
+### ▶ Vector Search
 - 임베딩으로 표현한 의미 기준으로 검색
 - 동의어, 자연어 질문에 유리 / 정확한 숫자·고유명사 구분에 약할 수 있음
 - 유사도 계산 기준
@@ -104,14 +104,14 @@ index = faiss.IndexFlatIP(matrix.shape[1])
     - **IVF(Inverted File Index / 역파일 인덱스)** : 벡터 공간을 구역(클러스터)으로 나눠두고 질문 벡터와 가장 가까운 일부 구역만 선택해 검색 (속도와 검색 정확도 사이 조절 가능, 메모리 효율)
     - **HNSW(Hierarchical Navigable Small World)** : 그래프를 정밀하게 탐색하며 가까운 벡터 검색, 벡터 데이터베이스에서 가장 널리 쓰이는 방식 (높은 정확도와 속도, 높은 메모리 사용)
   
-### ● BM25
+### ▶ BM25
 - 문서 내 특정 단어의 출현 빈도와 문서 길이를 종합적으로 고려하여, 해당 키워드가 얼마나 중요한지 가중치를 계산하는 가장 강력하고 전통적인 '키워드 일치 기반' 검색 알고리즘
 - BM25 Score 기준
   - 단어 출현 빈도(TF) : 검색어가 문서에 자주 등장할수록 높아짐
   - 단어 희소성(IDF) : 전체 문서에서 드물게 등장하는 단어일수록 중요하게 평가
   - 문서 길이 보정 : 같은 횟수로 등장하면 긴 문서보다 짧은 문서에서 더 중요하게 평가 (평균보다 긴 청크가 단어를 많이 포함한다는 이유만으로 유리해지는 것을 보정)
 
-### ● Hybrid Search
+### ▶ Hybrid Search
 - Vector Search + Keyword Search
   - BM25 방식(키워드 매칭)과 인공지능이 문맥을 이해하는 벡터 의미 검색(유사도 계산)을 결합한 방식
 - 두 방식의 장점만 취하여 검색 성능과 정확도를 극대화하는 최신 기법
@@ -135,44 +135,44 @@ index = faiss.IndexFlatIP(matrix.shape[1])
 ## 🔶 Agent/Workflow Framework
 - Agent의 실행 흐름(State, Node, Edge)을 관리하는 프레임워크
 
-### ● LangGraph
+### ▶ LangGraph
 - 순환 구조 및 상태 기반 에이전트 제어
 
-### ● CrewAI
+### ▶ CrewAI
 
-### ● Multi Agent
+### ▶ Multi Agent
 
 ## 🔶 재정렬(Reranker)
 
 ## 🔶 LLM Framework
 - LLM 애플리케이션을 개발하기 위한 종합 프레임워크
 
-### ● LangChain
+### ▶ LangChain
 
-### ● LlamaIndex
+### ▶ LlamaIndex
 - 데이터 인덱싱/검색 강점
 
 ## 🔶 LLM Model
 
-### ● GPT-5.5
+### ▶ GPT-5.5
 
-### ● Claude
+### ▶ Claude
 
-### ● Gemini
+### ▶ Gemini
 
-### ● DeepSeek
+### ▶ DeepSeek
 
-### ● Ollama
+### ▶ Ollama
 
 ## 🔶 Database
 
-### ● PostgreSQL
+### ▶ PostgreSQL
 
-### ● MongoDB
+### ▶ MongoDB
 
 ## 🔶 Server
 
-### ● FastAPI
+### ▶ FastAPI
 - 파이썬 기반의 현대적이고 고성능인 웹 API 프레임워크
 - AI 시스템을 웹 서비스 형태로 제공하기 위한 API 서버
 - 파이썬 타입 힌트(Type Hints)를 기반으로 하여 배우기 쉬움
@@ -180,7 +180,7 @@ index = faiss.IndexFlatIP(matrix.shape[1])
 
 ## 🔶 AI Model Platform
 
-### ● Hugging Face
+### ▶ Hugging Face
 - 전 세계 AI 연구자와 개발자가 사용하는 오픈소스 AI 생태계 플랫폼 (https://huggingface.co/)
 - AI 모델·데이터셋·데모를 한 곳에서 공유
 - `Hub` : AI 모델의 GitHub와 같은 공간 (모델 개발 → 업로드 → 버전 관리 → 데모 배포까지)
