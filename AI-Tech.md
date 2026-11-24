@@ -1,14 +1,57 @@
 ## 🔶 임베딩(Embedding)
-- AI가 이해할 수 있도록 텍스트를 숫자 벡터로 변환하는 과정
+- AI가 이해할 수 있도록 텍스트를 수치화된 벡터 형태로 변환하는 과정
 - 벡터가 가까울수록 의미가 비슷하다는 의미
+- 텍스트 데이터를 다루는 다양한 응용 분야에서 사용 (감성 분석, 텍스트 분류, 기계 번역 등)
+- 단어 임베딩(Word Embedding)
+  - 원-핫 인코딩(one-hot encoding)의 문제점을 해결 (메모리 낭비, 모든 단어 쌍의 거리가 동일)
+  - 단어 유사도 계산, 초기 피처 추출에 사용 (문맥 이해 불가)
+  - `Word2Vec` : "비슷한 맥락에서 등장하는 단어는 비슷한 의미를 가진다"는 원리를 활용
+  - `GloVe(Global Vectors for Word Representation)`
+- 문장 임베딩(Sentence Embedding)
+  - 문단 전체를 하나의 벡터로 변환 (ex. 모든 토큰 출력 벡터를 평균 내는 것(mean pooling))
+  - Transformer 아키텍처의 발전 -> Self-Attention 은 문장 안의 모든 단어 관계를 동시에 고려
+  - 문장 분류, 개체명 인식 등 다운스트림 학습에 사용
 
-### OpenAI text-embedding-3-small
+#### [임베딩 모델 선택하기](https://wikidocs.net/338685)
+- 임베딩 차원(dimension) : 차원이 높을수록 -> 의미를 세밀하게 표현 가능 + 저장 공간과 검색 속도에 따른 비용 증가
+- 최대 입력 길이 : 모델마다 한 번에 처리할 수 있는 토큰 수의 상한 존재
+- 다국어 지원 여부 : 영어 중심으로 학습된 모델은 한국어 텍스트에서 성능 낮을 수 있음
+- 방식 차이 : API 방식(인프라 관리 없이 호출하므로 비용 발생, 데이터가 외부로 전송됨) vs 자체 호스팅 방식(데이터 통제권을 유지, GPU 인프라 필요)
 
-### BAAI/bge-m3
+### OpenAI text-embedding
+- 장점 : API 기반이라 별도의 인프라 없이 사용 가능, 다국어 지원, 프레임워크와 연동이 간편함(LangChain, LlamaIndex 등)
+- 단점 : 데이터 보안 정책이 엄격한 환경에서는 사용 제한됨(텍스트가 OpenAI 서버로 전송), 호출 횟수에 따라 비용 누적됨
+- text-embedding-3 시리즈
+  - 최대 8,191 토큰의 입력을 처리 -> 긴 문단이나 짧은 문서를 통째로 임베딩 가능
+  - 차원 축소(dimension reduction) 지원 -> 저장 공간과 검색 속도에서 이점, 성능 저하는 미미함
+  - `text-embedding-3-small` : 1,536 차원의 벡터 생성
+  - `text-embedding-3-large` : 3,072 차원의 벡터 생성, 더 세밀한 의미 구분이 필요한 경우 사용
 
-### multilingual-e5
+### Sentence-BERT(SBERT)
+- BERT 모델을 문장 유사도 비교에 최적화한 모델
+  - BERT : 두 문장의 유사도를 구하기 위해 두 문장을 함께 모델에 넣어 속도가 매우 느림
+  - 각 문장을 독립적인 하나의 벡터로 변환하도록 BERT를 재학습시킴
+  - 문장마다 벡터를 미리 계산 -> 벡터 간 거리 계산만으로 유사도 비교 가능
+- 오픈 소스이므로 자체 서버에서 로컬 실행 가능 (Python 라이브러리 `sentence-transformers`)
+- `all-MiniLM-L6-v2` : 384 차원의 벡터 생성, 모델 크기가 작아서 CPU에서도 실행 가능, 빠른 속도, 영어 텍스트 주로 사용할 때 유용
 
-### Ollama Embedding
+### BGE(BAAI General Embedding)
+- 중국의 BAAI(Beijing Academy of Artificial Intelligence)에서 개발한 모델
+- 검색 품질 향상을 위해 질문 앞에 "Represent this sentence:"와 같은 지시문을 붙이도록 설계
+- `bge-large-en-v1.5` : 1,024 차원의 벡터 생성, 영어 전용 문서 검색, 짧은 문장 매칭, 경량 서버 환경
+- `bge-m3` : 다국어(한국어 우수) RAG, 긴 문서 검색, 하이브리드 검색
+
+
+### E5(EmbEddings from bidirEctional Encoder rEpresentations)
+- Microsoft에서 개발한 모델
+- 지시문 기반으로 설계 ("query:", "passage:" 접두사를 사용하여 질문과 문서를 구분)
+- `e5-large-v2` : 1,024 차원의 벡터 생성
+- `multilingual-e5-large` : 다국어 지원, 한국어에서도 높은 성능
+
+### GTE(General Text Embeddings)
+- Alibaba에서 개발한 모델
+- `gte-large` : 1,024 차원의 벡터 생성, 지시문 없이도 높은 성능
+- `gte-Qwen2` : 대규모 언어 모델을 기반으로 한 임베딩 모델
 
 ## 🔶 Vector DB
 - 벡터를 저장하고, 주어진 벡터와 비슷한 벡터를 검색하는 데이터베이스
@@ -161,13 +204,13 @@ index = faiss.IndexFlatIP(matrix.shape[1])
   - Transformers : 모델 호출을 위한 Python 라이브러리
   - accelerate : 모델 학습 최적화
   - gradio / streamlit : Python 기반 웹 앱 프레임워크
+- 모델 검색 시 Tasks, Libraries, Languages 필터를 사용
 
 #### Dataset
 - 공개 데이터의 표준 저장소
 - 학습/검증/테스트 분리
 - 재현성 있는 연구 가능
-- 버전 관리, 스트리밍 로딩 가능
-- 데이터 전처리 없이 바로 사용 가능
+- 버전 관리, 스트리밍 로딩 가능, 데이터 전처리 없이 바로 사용 가능
 ``` python
 from datasets import load_dataset
 
@@ -178,6 +221,5 @@ print(dataset["train"][0])
 #### Space
 - AI 모델을 웹 앱 형태로 시각화
 - Gradio / Streamlit 기반
-- 비개발자도 즉시 체험 가능
-- `Gradio` : AI 모델을 웹에서 테스트하고 공유하는 데 적합
-- `Streamlit` : 보다 정교한 데이터 분석 및 대시보드 애플리케이션에 적합
+  - `Gradio` : AI 모델을 웹에서 테스트하고 공유하는 데 적합
+  - `Streamlit` : 보다 정교한 데이터 분석 및 대시보드 애플리케이션에 적합
