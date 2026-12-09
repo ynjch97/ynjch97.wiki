@@ -132,15 +132,22 @@ index = faiss.IndexFlatIP(matrix.shape[1])
   - Vector Search, Keyword Search 의 비중 조절 가능
 - 합산 전에 점수를 정규화하는 것이 중요
 
-# 🔶 Agent/Workflow Framework
+# 🔶 Agent / Workflow
+
+## Tool Calling (Function Calling)
+- LLM이 사용자 질문을 해결하기 위해 외부 함수 or API or 시스템 호출이 필요하다고 판단할 경우, 실행에 필요한 인자(Arguments)를 구조화된 JSON 형식으로 생성하는 기능
+- LLM이 도구 이름과 호출 인자를 반환하고, 애플리케이션이 이를 받아 처리하는 방식
+- LLM이 함수를 직접 실행하지 않음
+
+## Agent / Workflow Framework
 - Agent의 실행 흐름(State, Node, Edge)을 관리하는 프레임워크
 
-## LangGraph
+#### LangGraph
 - 순환 구조 및 상태 기반 에이전트 제어
 
-## CrewAI
+#### CrewAI
 
-## Multi Agent
+#### Multi Agent
 
 # 🔶 재정렬(Reranker)
 
