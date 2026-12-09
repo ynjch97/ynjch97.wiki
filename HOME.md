@@ -1,6 +1,6 @@
 ## AI Theory
 - [Kaggle](https://github.com/ynjch97/ynjch97/wiki/Kaggle) ver.260608
-- [AI-Tech](https://github.com/ynjch97/ynjch97/wiki/AI-Tech) ver.261125
+- [AI-Tech](https://github.com/ynjch97/ynjch97/wiki/AI-Tech) ver.261209
 - [Transformer](https://github.com/ynjch97/ynjch97/wiki/Transformer) ver.250415
 - [ML Optimization](https://github.com/ynjch97/ynjch97/wiki/ML-Optimization) ver.261110
 - [Machine Learning](https://github.com/ynjch97/ynjch97/wiki/Machine-Learning) ver.251114
